@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <Version>0.3.0</Version>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <ApplicationIcon>MarkRead.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="MarkRead.ico" />
+    <ProjectReference Include="../MarkRead.Core/MarkRead.Core.csproj" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <PackageReference Include="Avalonia.BuildServices" Version="12.0.0" ExcludeAssets="all" PrivateAssets="all" />
+    <PackageReference Include="SkiaSharp" Version="3.119.4" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../LICENSE;../../THIRD-PARTY-NOTICES.md" Link="%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(RuntimeIdentifier)' == 'win-x64'">
+    <None Include="$(NuGetPackageRoot)/avalonia.angle.windows.natives/2.1.27548.20260419/LICENSE"
+          Link="licenses/ANGLE.txt" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(NuGetPackageRoot)/skiasharp.nativeassets.win32/3.119.4/LICENSE.txt;$(NuGetPackageRoot)/skiasharp.nativeassets.win32/3.119.4/THIRD-PARTY-NOTICES.txt"
+          Link="licenses/SkiaSharp-%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(NuGetPackageRoot)/harfbuzzsharp.nativeassets.win32/8.3.1.3/LICENSE.txt;$(NuGetPackageRoot)/harfbuzzsharp.nativeassets.win32/8.3.1.3/THIRD-PARTY-NOTICES.txt"
+          Link="licenses/HarfBuzzSharp-%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="SkipNativeDebugSymbols" AfterTargets="ComputeFilesToPublish" Condition="'$(Configuration)' == 'Release'">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb'" />
+    </ItemGroup>
+  </Target>
+</Project>

@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MarkRead.Core/MarkRead.Core.csproj" />
+    <Project Path="src/MarkRead/MarkRead.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MarkRead.Tests/MarkRead.Tests.csproj" />
+    <Project Path="tests/MarkRead.Smoke/MarkRead.Smoke.csproj" />
+  </Folder>
+</Solution>
