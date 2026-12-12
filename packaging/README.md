@@ -12,3 +12,13 @@ This stages and verifies two independent self-contained packages: a portable ZIP
 
 
 The installer uses the stock NSIS engine and zlib compressor. See the [NSIS license](https://nsis.sourceforge.io/License).
+
+## Installer-only updates
+
+Setup 0.3.1 contains the unchanged MarkRead 0.3.0 payload. Verify the SHA-256 of the portable ZIP against the [0.3.0 release](https://github.com/GreeNicee/MarkRead/releases/tag/v0.3.0), extract it to a new staging directory, and leave the original archive alone. Exclude only the empty `portable.flag` file from the Setup payload. Generate the same exact-file uninstall manifest as `Build-Windows.ps1` from the staged payload (no recursive deletes of installation folders). Then use NSIS:
+
+~~~powershell
+& $compiler /V2 /DVERSION=0.3.1 "/DOUTPUT=$setup" "/DPAYLOAD=$payload" "/DUNINSTALL_MANIFEST=$manifest" packaging/MarkRead.nsi
+~~~
+
+Interactive setup offers a per-user desktop shortcut, selected on a fresh install and selected on upgrade only if the existing shortcut is managed by Setup. `/S` leaves the Desktop unchanged unless you add `/DESKTOPSHORTCUT=1` (create) or `/DESKTOPSHORTCUT=0` (remove a managed shortcut). Setup will not replace another shortcut named `MarkRead.lnk`. Uninstall removes only the marked shortcut targeting this installation and leaves app preferences intact. The optional `/DSMOKE_DIR` compiler definition isolates install and Desktop paths and disables registry and Start Menu writes for testing. Do not use it to build the public installer.
